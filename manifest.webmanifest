@@ -1,0 +1,18 @@
+{
+  "name": "6 Month Civil JE Progress Tracker",
+  "short_name": "Civil JE Tracker",
+  "description": "Offline-first Civil JE study and career tracker",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#172b4d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

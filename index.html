@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+<meta name="description" content="6 Month Civil JE preparation and private career progress tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>6 Month Civil JE Complete Progress Tracker</title>
+<style>
+:root{--navy:#172b4d;--blue:#2457d6;--bg:#f3f6fb;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e9f1;--green:#168653;--amber:#a96508;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,sans-serif}
+header{background:linear-gradient(120deg,#142747,#254b84);color:#fff;padding:23px 16px}
+.wrap{max-width:1180px;margin:auto}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#dbe6f8}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;gap:5px;overflow-x:auto;padding:8px max(12px,calc((100% - 1180px)/2))}
+nav button{white-space:nowrap;background:#edf2fc;color:#243b68;margin:0;padding:9px 12px}
+nav button.active{background:var(--blue);color:#fff}
+main{max-width:1180px;margin:auto;padding:16px}
+.notice{padding:12px 14px;background:#fff6e5;border:1px solid #f0d49a;border-radius:12px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px}
+.stat small{display:block;color:var(--muted)}.stat strong{font-size:24px;display:block;margin-top:3px}
+.panel{margin-bottom:14px}.panel h2{font-size:19px;margin:0 0 12px}.panel h3{font-size:15px;margin:15px 0 8px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+label{font-weight:600;font-size:12px;color:#344054;display:block;margin:0 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cdd5e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:65px;resize:vertical}
+button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:9px 13px;font-weight:700;cursor:pointer;margin:3px}
+button.secondary{background:#eaf0fc;color:#23438b}button.green{background:var(--green)}button.red{background:var(--red)}button.small{padding:5px 8px;font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.tabscreen{display:none}.tabscreen.active{display:block}
+.checkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.checkline{display:flex;align-items:center;gap:7px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px;font-weight:500}
+.checkline input{width:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f7f9fc;color:#475467;font-size:12px}
+.tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.bar{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);width:0}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2ff;color:#2446a0;font-size:11px;font-weight:bold}
+.taskitem{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fafbfe}
+.taskitem input{width:auto}.taskitem.done span{text-decoration:line-through;color:#87909f}
+.badge{font-size:11px;padding:2px 7px;border-radius:20px;background:#e9f7ef;color:#137344}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hidden{display:none!important}
+@media(max-width:780px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.row,.row.two,.grid2{grid-template-columns:1fr}.checkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:10px}h1{font-size:21px}}
+@media print{nav,.actions,button{display:none!important}.tabscreen{display:block!important}.panel,.stat{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>6-Month Civil JE Complete Progress Tracker</h1>
+<p>Government exam preparation + private-job readiness · 2 January to 30 June 2027</p>
+</div></header>
+<nav>
+<button class="active" data-tab="dashboard">Dashboard</button>
+<button data-tab="daily">Daily Entry</button>
+<button data-tab="tasks">My Tasks</button>
+<button data-tab="mock">Mock Tests</button>
+<button data-tab="private">Private Career</button>
+<button data-tab="review">Weekly Review</button>
+<button data-tab="backup">Backup & Settings</button>
+</nav>
+<main>
+<div class="notice"><b>Six-month commitment:</b> Use this tracker from 2 Jan to 30 Jun 2027. From 1 July, make private employment the primary route if you have not secured selection or demonstrated clear, measurable exam progress. Your daily Target Plan and Achievement Plan are required fields. Save a JSON backup every week.</div>
+
+<section id="dashboard" class="tabscreen active">
+<div class="cards">
+<div class="stat"><small>Study hours</small><strong id="sHours">0</strong></div>
+<div class="stat"><small>Questions attempted</small><strong id="sQ">0</strong></div>
+<div class="stat"><small>Overall accuracy</small><strong id="sAcc">0%</strong></div>
+<div class="stat"><small>Mock tests</small><strong id="sMocks">0</strong></div>
+<div class="stat"><small>Job applications</small><strong id="sJobs">0</strong></div>
+</div>
+<div class="panel">
+<h2>Six-month completion</h2>
+<div class="row two">
+<div><b id="dateRange">2 Jan 2027 – 30 Jun 2027</b><p class="muted" id="daysLeft">Your fixed preparation window</p><div class="bar"><span id="timeBar"></span></div></div>
+<div><b>Daily entry consistency</b><p class="muted" id="entryCount">0 / 180 days recorded</p><div class="bar"><span id="entryBar"></span></div></div>
+</div>
+</div>
+<div class="grid2">
+<div class="panel"><h2>Latest daily progress</h2><div id="latestDay" class="muted">No daily entries yet.</div></div>
+<div class="panel"><h2>Next weekly review</h2><div id="latestWeek" class="muted">Complete your Sunday review to track progress.</div></div>
+</div>
+<div class="panel"><h2>Progress history — recent days</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Subject / Topic</th><th>Hours</th><th>Questions</th><th>Correct</th><th>Target achievement</th></tr></thead><tbody id="dashRows"><tr><td colspan="6">No entries yet.</td></tr></tbody></table></div></div>
+</section>
+
+<section id="daily" class="tabscreen">
+<div class="panel">
+<h2>Daily Study & Discipline Entry</h2>
+<p class="muted">Fill your target before studying. At the end of the day, write what you actually achieved. Both fields are mandatory.</p>
+<div class="row">
+<div><label>Date *</label><input type="date" id="dDate" min="2027-01-02" max="2027-06-30"></div>
+<div><label>Main subject *</label><select id="dSubject"><option value="">Choose subject</option>
+<optgroup label="Civil Engineering — Technical"><option>Engineering Mechanics</option><option>Strength of Materials</option><option>Structural Analysis</option><option>RCC Design</option><option>Steel Structures</option><option>Building Materials</option><option>Building Construction</option><option>Construction Planning & Management</option><option>Surveying</option><option>Geotechnical Engineering</option><option>Fluid Mechanics</option><option>Hydraulics & Hydraulic Structures</option><option>Irrigation Engineering</option><option>Transportation Engineering</option><option>Environmental Engineering</option><option>Estimation, Costing & Valuation</option><option>Contracts & Specifications</option><option>Engineering Drawing / CAD</option></optgroup>
+<optgroup label="General / Prelims"><option>Arithmetic / Mathematics</option><option>Reasoning / Mental Ability</option><option>Data Interpretation</option><option>General Knowledge & Current Affairs</option><option>Computer Awareness</option><option>Odia Language</option><option>Revision / Mixed Practice</option><option>Other</option></optgroup></select></div>
+<div><label>Topic / chapter</label><select id="dTopic"><option value="">Choose subject first</option></select></div>
+<div><label>Focused study hours *</label><input type="number" id="dHours" min="0" max="16" step=".25" placeholder="e.g. 3.5"></div>
+<div><label>Questions attempted</label><input type="number" id="dQuestions" min="0" placeholder="e.g. 50"></div>
+<div><label>Correct answers</label><input type="number" id="dCorrect" min="0" placeholder="e.g. 38"></div>
+<div><label>Workout / walk (minutes)</label><input type="number" id="dWorkout" min="0" placeholder="e.g. 30"></div>
+<div><label>Weight (kg)</label><input type="number" id="dWeight" min="0" step=".1" placeholder="Optional"></div>
+<div><label>Diet / water note</label><input id="dDiet" placeholder="e.g. home food, water target"></div>
+</div>
+<h3>Target Plan — mandatory *</h3><textarea id="dTarget" placeholder="Write today's planned tasks, topic, question target and revision target..."></textarea>
+<h3>Achievement Plan — mandatory *</h3><textarea id="dAchievement" placeholder="Write what you actually completed. Be honest; mention incomplete tasks too..."></textarea>
+<div class="row two">
+<div><label>Achievement status</label><select id="dStatus"><option>Completed</option><option>Partially completed</option><option>Not completed</option></select></div>
+<div><label>Remarks / mistakes / next action</label><input id="dRemarks" placeholder="e.g. revise influence line tomorrow"></div>
+</div>
+<h3>Daily discipline tick boxes</h3>
+<div class="checkgrid">
+<label class="checkline"><input type="checkbox" id="cRevision"> Revision done</label>
+<label class="checkline"><input type="checkbox" id="cAptitude"> Prelims practice done</label>
+<label class="checkline"><input type="checkbox" id="cPhone"> Phone away during study</label>
+<label class="checkline"><input type="checkbox" id="cWorkout"> Workout / walk done</label>
+<label class="checkline"><input type="checkbox" id="cDiet"> Diet target followed</label>
+<label class="checkline"><input type="checkbox" id="cSleep"> Slept on time</label>
+</div>
+<div class="actions"><button class="green" id="saveDay">Save Daily Progress</button><button class="secondary" id="loadDay">Load selected date</button><button class="secondary" id="clearDay">Clear Form</button></div>
+</div>
+</section>
+
+<section id="tasks" class="tabscreen">
+<div class="panel">
+<h2>My Additional Tasks — Add and Tick Complete</h2>
+<p class="muted">Add any extra task you want. Tasks are saved by date, and you can tick them when completed.</p>
+<div class="row">
+<div><label>Task date</label><input type="date" id="tDate" min="2027-01-02" max="2027-06-30"></div>
+<div><label>Task name</label><input id="tName" placeholder="e.g. Revise 20 RCC formulas"></div>
+<div><label>Category</label><select id="tCategory"><option>Study</option><option>Mock Test</option><option>Health / Workout</option><option>Diet</option><option>Private Job</option><option>Personal</option><option>Other</option></select></div>
+</div>
+<div class="actions"><button id="addTask">Add Task</button></div>
+<h3>Tasks for selected date</h3><div id="taskList"></div>
+<h3>Task completion</h3><div id="taskProgress" class="muted">No tasks added.</div>
+</div>
+</section>
+
+<section id="mock" class="tabscreen">
+<div class="panel">
+<h2>Mock Test Record</h2>
+<div class="row">
+<div><label>Test date</label><input type="date" id="mDate" min="2027-01-02" max="2027-06-30"></div>
+<div><label>Exam / test name</label><input id="mName" placeholder="e.g. OSSC CTSRE Full Mock 01"></div>
+<div><label>Subject / paper</label><select id="mSubject"><option>Full Prelims</option><option>Civil Technical</option><option>Arithmetic / DI</option><option>Reasoning</option><option>Computer Awareness</option><option>Current Affairs</option><option>Subject-wise test</option></select></div>
+<div><label>Total questions</label><input type="number" id="mTotal" min="1"></div>
+<div><label>Correct</label><input type="number" id="mCorrect" min="0"></div>
+<div><label>Wrong</label><input type="number" id="mWrong" min="0"></div>
+<div><label>Unattempted</label><input type="number" id="mUnattempted" min="0"></div>
+<div><label>Marks obtained</label><input type="number" id="mMarks" step=".25"></div>
+<div><label>Time taken (minutes)</label><input type="number" id="mTime" min="0"></div>
+</div>
+<div class="row two"><div><label>Weak topics / mistakes</label><textarea id="mWeak"></textarea></div><div><label>Correction plan</label><textarea id="mFix"></textarea></div></div>
+<div class="actions"><button id="saveMock">Save Mock Result</button></div>
+</div>
+<div class="panel"><h2>Mock Test History</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Test</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Accuracy</th><th>Analysis</th></tr></thead><tbody id="mockRows"></tbody></table></div></div>
+</section>
+
+<section id="private" class="tabscreen">
+<div class="panel">
+<h2>Private Career Preparation</h2>
+<div class="row">
+<div><label>Date</label><input type="date" id="pDate" min="2027-01-02" max="2027-06-30"></div>
+<div><label>Skill / activity</label><select id="pSkill"><option>AutoCAD drawing / portfolio</option><option>BOQ / quantity take-off</option><option>Rate analysis / estimation</option><option>Excel measurement / billing sheet</option><option>Site execution / quality control</option><option>CV / portfolio</option><option>Interview preparation</option><option>Job search / application</option></select></div>
+<div><label>Hours spent</label><input type="number" id="pHours" min="0" step=".25"></div>
+<div><label>Company / role applied</label><input id="pCompany" placeholder="Company — Junior Civil Engineer"></div>
+<div><label>Application status</label><select id="pStatus"><option>Skill practice</option><option>Applied</option><option>Shortlisted</option><option>Interview scheduled</option><option>Rejected</option><option>Offer received</option><option>Follow-up needed</option></select></div>
+<div><label>Follow-up / remarks</label><input id="pNote" placeholder="Salary, location, next step"></div>
+</div>
+<div class="actions"><button id="savePrivate">Save Private Career Entry</button></div>
+</div>
+<div class="panel"><h2>Private Career History</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Activity</th><th>Hours</th><th>Company / role</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="privateRows"></tbody></table></div></div>
+</section>
+
+<section id="review" class="tabscreen">
+<div class="panel">
+<h2>Weekly Review — Complete Every Sunday</h2>
+<div class="row">
+<div><label>Week ending</label><input type="date" id="wDate" min="2027-01-02" max="2027-06-30"></div>
+<div><label>Total study hours</label><input type="number" id="wHours" min="0" step=".5"></div>
+<div><label>Questions practised</label><input type="number" id="wQuestions" min="0"></div>
+<div><label>Mocks / tests taken</label><input type="number" id="wMocks" min="0"></div>
+<div><label>Average accuracy (%)</label><input type="number" id="wAccuracy" min="0" max="100"></div>
+<div><label>Private job applications</label><input type="number" id="wApplications" min="0"></div>
+</div>
+<div class="row two"><div><label>Best achievement this week</label><textarea id="wWin"></textarea></div><div><label>Main problem + correction for next week</label><textarea id="wFix"></textarea></div></div>
+<div class="actions"><button id="saveWeek">Save Weekly Review</button></div>
+</div>
+<div class="panel"><h2>Weekly Review History</h2><div id="weekRows"></div></div>
+</section>
+
+<section id="backup" class="tabscreen">
+<div class="panel">
+<h2>Alarms & Reminders</h2>
+<p class="muted">Set a reminder time. Browser notifications work only after permission is granted. Keep this tracker page open for alarms to fire. If notifications are blocked, the on-page alarm still works while this page is open. For reliable notifications, open the file through localhost (XAMPP) rather than file://.</p>
+<div class="row">
+<div><label>Reminder name</label><input id="aName" placeholder="e.g. Start study session"></div>
+<div><label>Reminder time</label><input type="time" id="aTime" value="08:00"></div>
+<div><label>Repeat</label><select id="aRepeat"><option value="daily">Every day</option><option value="once">Once today</option></select></div>
+</div>
+<div class="actions"><button id="addAlarm">Add Alarm</button><button class="secondary" id="enableNotify">Enable Browser Notifications</button></div>
+<div id="notifyStatus" class="muted"></div><div id="alarmList"></div>
+</div>
+<div class="panel">
+<h2>Backup & Restore</h2>
+<p>Export a backup weekly. If you change computer or browser, use Import Backup to restore all daily logs, custom tasks, mocks, job records, reviews and alarms.</p>
+<div class="actions"><button id="exportJson">Export Full Backup (JSON)</button><button class="secondary" id="exportCsv">Download Daily Log (CSV)</button><button class="secondary" id="importBtn">Import Backup (JSON)</button><input class="hidden" type="file" id="importFile" accept=".json,application/json"><button class="secondary" onclick="window.print()">Print Tracker</button></div>
+</div>
+<div class="panel">
+<h2>Important Settings</h2>
+<p class="muted">Your data is saved in this browser on this device. Clearing browser storage can erase it. Keep the exported JSON backup in a safe folder. Do not use the delete option unless you intentionally want to erase all records.</p>
+<div class="actions"><button class="red" id="resetAll">Delete All Tracker Data</button></div>
+</div>
+</section>
+<footer class="muted" style="padding:10px 3px 25px">Made for your 2 Jan–30 Jun 2027 preparation window. Track honest effort, review weekly, and keep your private-job path active.</footer>
+</main>
+<script>
+const KEY='civil_je_complete_6m_tracker_v2';
+const empty=()=>({days:{},tasks:[],mocks:[],private:[],weeks:[],alarms:[]});
+let db;try{db=Object.assign(empty(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){db=empty()}
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),n=id=>Number($(id).value||0);
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function setDefaults(){['dDate','tDate','mDate','pDate','wDate'].forEach(id=>$(id).value=today())}
+setDefaults();
+const CIVIL_SYLLABUS = {"Engineering Mechanics": ["Force systems and resultants", "Equilibrium of particles and rigid bodies", "Free body diagrams", "Friction", "Centroid and centre of gravity", "Moment of inertia", "Simple machines", "Work, power and energy", "Impulse and momentum"], "Strength of Materials": ["Stress and strain", "Elastic constants and Poisson's ratio", "Shear force and bending moment", "Bending and shear stress", "Deflection of beams", "Torsion of circular shafts", "Principal stresses and Mohr's circle", "Columns and buckling", "Strain energy", "Thin cylinders and spheres"], "Structural Analysis": ["Analysis of determinate structures", "Trusses", "Support reactions", "Shear force and bending moment diagrams", "Slope and deflection", "Moment area method", "Conjugate beam method", "Three-moment theorem", "Slope deflection method", "Moment distribution method", "Influence lines", "Arches and cables"], "RCC Design": ["Working stress and limit state methods", "Loads and load combinations", "Singly reinforced beams", "Doubly reinforced beams", "T-beams", "Shear, bond and development length", "One-way and two-way slabs", "Columns and ties", "Footings", "Staircases", "Retaining walls", "Serviceability and detailing"], "Steel Structures": ["Properties and grades of steel", "Bolted and welded connections", "Tension members", "Compression members", "Columns and column bases", "Beams and laterally supported beams", "Plate girders", "Roof trusses", "Design principles and detailing"], "Building Materials": ["Stones and bricks", "Cement and tests", "Lime and mortar", "Concrete ingredients and properties", "Concrete mix design", "Fresh and hardened concrete tests", "Timber", "Steel and aluminium", "Bitumen and paints", "Admixtures and modern materials"], "Building Construction": ["Foundations", "Masonry", "Floors and roofs", "Doors and windows", "Stairs", "Lintels and arches", "Damp proofing", "Plastering and pointing", "Formwork and scaffolding", "Building services", "Building maintenance"], "Construction Planning & Management": ["Construction equipment", "Site layout and organisation", "Planning and scheduling", "Bar charts and CPM", "PERT", "Resource allocation", "Productivity", "Quality control", "Safety management", "Contracts and project management"], "Surveying": ["Chain and compass surveying", "Levelling", "Theodolite surveying", "Traversing", "Contouring", "Plane table surveying", "Tacheometry", "Curves", "Photogrammetry", "Total station", "GPS and remote sensing", "Errors and adjustments"], "Geotechnical Engineering": ["Soil formation and index properties", "Soil classification", "Permeability and seepage", "Effective stress", "Compaction", "Consolidation", "Shear strength", "Earth pressure", "Slope stability", "Bearing capacity", "Shallow foundations", "Deep foundations and piles"], "Fluid Mechanics": ["Properties of fluids", "Hydrostatic pressure", "Buoyancy and floatation", "Fluid kinematics", "Continuity equation", "Bernoulli equation", "Flow through pipes", "Laminar and turbulent flow", "Dimensional analysis", "Boundary layer", "Hydraulic measurements"], "Hydraulics & Hydraulic Structures": ["Open channel flow", "Specific energy and critical flow", "Uniform and non-uniform flow", "Hydraulic jumps", "Weirs and notches", "Flow measurement", "Pumps", "Turbines", "Canals and cross-drainage works", "Dams and spillways"], "Irrigation Engineering": ["Irrigation methods", "Crop water requirement", "Duty, delta and base period", "Canal losses and efficiencies", "Canal regulation", "Canal lining", "Headworks", "Reservoirs", "Dams", "Waterlogging and drainage"], "Transportation Engineering": ["Highway planning and alignment", "Geometric design", "Road materials and tests", "Pavement design", "Highway construction and maintenance", "Traffic engineering", "Traffic signs and signals", "Railway engineering", "Airport engineering", "Bridge basics"], "Environmental Engineering": ["Water demand and quality", "Water treatment", "Distribution systems", "Wastewater characteristics", "Sewerage systems", "Sewage treatment", "Sludge treatment", "Solid waste management", "Air and noise pollution", "Environmental laws and sustainability"], "Estimation, Costing & Valuation": ["Units and measurement rules", "Taking-off quantities", "Earthwork estimation", "Buildings quantity estimation", "RCC and steel quantity estimation", "Bar bending schedule", "Rate analysis", "Abstract of cost", "Specifications", "Valuation and depreciation"], "Contracts & Specifications": ["Types of contracts", "Tendering and bidding", "Contract documents", "Specifications", "Measurement books", "Running bills and final bills", "Arbitration and dispute resolution"], "Engineering Drawing / CAD": ["Engineering drawing basics", "Scales and dimensioning", "Building plan, elevation and section", "Symbols and conventions", "Working drawings", "AutoCAD commands and layers", "Reading structural drawings"], "Arithmetic / Mathematics": ["Number system", "Simplification", "Ratio and proportion", "Percentage", "Profit and loss", "Simple and compound interest", "Time and work", "Time, speed and distance", "Average", "Mensuration", "Algebra", "Geometry and trigonometry"], "Reasoning / Mental Ability": ["Analogy", "Classification", "Series", "Coding-decoding", "Blood relations", "Direction sense", "Syllogism", "Venn diagrams", "Ranking", "Puzzles", "Non-verbal reasoning"], "Data Interpretation": ["Tables", "Bar graphs", "Line graphs", "Pie charts", "Caselets", "Data sufficiency"], "General Knowledge & Current Affairs": ["Indian history", "Indian geography", "Indian polity", "Indian economy", "General science", "Odisha history and geography", "Odisha schemes and culture", "Current national affairs", "Current Odisha affairs"], "Computer Awareness": ["Computer fundamentals", "Hardware and software", "Operating systems", "MS Office", "Internet and email", "Networking basics", "Cyber security", "Digital services"], "Odia Language": ["Odia grammar", "Vocabulary", "Comprehension", "Sentence correction", "Translation", "Usage and idioms"], "Revision / Mixed Practice": ["Formula revision", "Previous year questions", "Mixed technical MCQs", "Full-length mock analysis", "Error-log revision"], "Other": ["Custom topic"]};
+function updateTopicOptions(selected=''){
+ const subject=$('dSubject').value, topic=$('dTopic');
+ const items=CIVIL_SYLLABUS[subject]||[];
+ topic.innerHTML='<option value="">Choose topic / chapter</option>'+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+ if(selected && !items.includes(selected)) topic.add(new Option(selected,selected));
+ topic.value=selected||'';
+}
+$('dSubject').onchange=()=>updateTopicOptions();
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabscreen').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function dayForm(){let d=v('dDate'),x=db.days[d];if(!x){alert('No saved entry for this date.');return} $('dSubject').value=x.subject||'';updateTopicOptions(x.topic||'');$('dHours').value=x.hours??'';$('dQuestions').value=x.questions??'';$('dCorrect').value=x.correct??'';$('dWorkout').value=x.workout??'';$('dWeight').value=x.weight??'';$('dDiet').value=x.diet||'';$('dTarget').value=x.target||'';$('dAchievement').value=x.achievement||'';$('dStatus').value=x.status||'Completed';$('dRemarks').value=x.remarks||'';['Revision','Aptitude','Phone','Workout','Diet','Sleep'].forEach(k=>$('c'+k).checked=(x.checks||[]).includes(k))}
+$('loadDay').onclick=dayForm;
+$('saveDay').onclick=()=>{
+ let d=v('dDate');if(!d||!v('dSubject')||v('dHours')===''||!v('dTarget')||!v('dAchievement')){alert('Please fill Date, Subject, Study Hours, Target Plan and Achievement Plan. These are mandatory.');return}
+ if(n('dCorrect')>n('dQuestions')){alert('Correct answers cannot be greater than questions attempted.');return}
+ db.days[d]={subject:v('dSubject'),topic:v('dTopic'),hours:n('dHours'),questions:n('dQuestions'),correct:n('dCorrect'),workout:n('dWorkout'),weight:v('dWeight'),diet:v('dDiet'),target:v('dTarget'),achievement:v('dAchievement'),status:v('dStatus'),remarks:v('dRemarks'),checks:['Revision','Aptitude','Phone','Workout','Diet','Sleep'].filter(k=>$('c'+k).checked)};
+ save();alert('Daily progress saved successfully.');
+};
+$('clearDay').onclick=()=>{document.querySelectorAll('#daily input,#daily textarea').forEach(x=>{if(x.type==='checkbox')x.checked=false;else if(x.type!=='date')x.value=''});$('dDate').value=today();$('dSubject').value='';updateTopicOptions();$('dStatus').value='Completed'};
+$('addTask').onclick=()=>{if(!v('tName')){alert('Enter a task name.');return}db.tasks.push({id:Date.now()+Math.random(),date:v('tDate')||today(),name:v('tName'),category:v('tCategory'),done:false});$('tName').value='';save()};
+function renderTasks(){let d=v('tDate')||today(),items=db.tasks.filter(t=>t.date===d);$('taskList').innerHTML=items.length?items.map(t=>`<div class="taskitem ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span style="flex:1">${esc(t.name)} <small class="muted">(${esc(t.category)})</small></span><button class="red small" data-del="${t.id}">Delete</button></div>`).join(''):'<p class="muted">No custom tasks for this date.</p>';let done=items.filter(t=>t.done).length;$('taskProgress').textContent=`${done} of ${items.length} tasks completed`;document.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{let t=db.tasks.find(x=>String(x.id)===c.dataset.task);if(t)t.done=c.checked;save()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{db.tasks=db.tasks.filter(t=>String(t.id)!==b.dataset.del);save()})}
+$('tDate').onchange=renderTasks;
+$('saveMock').onclick=()=>{if(!v('mDate')||!v('mName')||n('mTotal')<1){alert('Enter test date, test name and total questions.');return}if(n('mCorrect')+n('mWrong')+n('mUnattempted')>n('mTotal')){alert('Correct + wrong + unattempted cannot exceed total questions.');return}db.mocks.push({date:v('mDate'),name:v('mName'),subject:v('mSubject'),total:n('mTotal'),correct:n('mCorrect'),wrong:n('mWrong'),unattempted:n('mUnattempted'),marks:v('mMarks'),time:n('mTime'),weak:v('mWeak'),fix:v('mFix')});['mName','mTotal','mCorrect','mWrong','mUnattempted','mMarks','mTime','mWeak','mFix'].forEach(id=>$(id).value='');save();alert('Mock result saved.')};
+$('savePrivate').onclick=()=>{if(!v('pSkill'))return;db.private.push({date:v('pDate')||today(),skill:v('pSkill'),hours:n('pHours'),company:v('pCompany'),status:v('pStatus'),note:v('pNote')});['pHours','pCompany','pNote'].forEach(id=>$(id).value='');save();alert('Private career progress saved.')};
+$('saveWeek').onclick=()=>{if(!v('wDate')){alert('Select week ending date.');return}db.weeks.push({date:v('wDate'),hours:n('wHours'),questions:n('wQuestions'),mocks:n('wMocks'),accuracy:v('wAccuracy'),applications:n('wApplications'),win:v('wWin'),fix:v('wFix')});['wHours','wQuestions','wMocks','wAccuracy','wApplications','wWin','wFix'].forEach(id=>$(id).value='');save();alert('Weekly review saved.')};
+$('addAlarm').onclick=()=>{if(!v('aName')||!v('aTime')){alert('Enter alarm name and time.');return}db.alarms.push({id:Date.now()+Math.random(),name:v('aName'),time:v('aTime'),repeat:v('aRepeat'),lastFired:'',active:true});save()};
+$('enableNotify').onclick=async()=>{if(!('Notification'in window)){$('notifyStatus').textContent='This browser does not support notifications. Use the on-page alarm while tracker is open.';return}try{let p=await Notification.requestPermission();$('notifyStatus').textContent='Notification permission: '+p+(p==='denied'?' — allow notifications for this site in Chrome site settings.':p==='granted'?' — notifications enabled.':' — permission not granted.')}catch(e){$('notifyStatus').textContent='Could not request permission. Check browser site settings.'}};
+function renderAlarms(){$('alarmList').innerHTML=db.alarms.length?db.alarms.map(a=>`<div class="taskitem"><span style="flex:1"><b>${esc(a.time)}</b> — ${esc(a.name)} <small class="muted">${esc(a.repeat)}</small> ${a.active?'<span class="badge">Active</span>':'<span class="pill">Paused</span>'}</span><button class="secondary small" data-toggle="${a.id}">${a.active?'Pause':'Enable'}</button><button class="red small" data-alarmdel="${a.id}">Delete</button></div>`).join(''):'<p class="muted">No alarms set.</p>';document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let a=db.alarms.find(x=>String(x.id)===b.dataset.toggle);a.active=!a.active;save()});document.querySelectorAll('[data-alarmdel]').forEach(b=>b.onclick=()=>{db.alarms=db.alarms.filter(x=>String(x.id)!==b.dataset.alarmdel);save()})}
+function checkAlarms(){let now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),ds=today();db.alarms.forEach(a=>{if(!a.active||a.time!==hh||a.lastFired===ds+' '+hh)return;if(a.repeat==='once'&&a.lastFired)return;a.lastFired=ds+' '+hh;try{if('Notification'in window&&Notification.permission==='granted')new Notification(a.name,{body:'Your scheduled reminder'});else alert('Reminder: '+a.name)}catch(e){alert('Reminder: '+a.name)}if(a.repeat==='once')a.active=false;localStorage.setItem(KEY,JSON.stringify(db))})}
+setInterval(checkAlarms,15000);
+function renderAll(){
+ let ds=Object.entries(db.days).sort((a,b)=>b[0].localeCompare(a[0])),sumH=ds.reduce((s,[,x])=>s+(+x.hours||0),0),sumQ=ds.reduce((s,[,x])=>s+(+x.questions||0),0),sumC=ds.reduce((s,[,x])=>s+(+x.correct||0),0);
+ $('sHours').textContent=sumH.toFixed(1);$('sQ').textContent=sumQ;$('sAcc').textContent=(sumQ?Math.round(sumC/sumQ*100):0)+'%';$('sMocks').textContent=db.mocks.length;$('sJobs').textContent=db.private.filter(x=>x.company).length;
+ let start=new Date('2027-01-02T00:00:00'),end=new Date('2027-06-30T23:59:59'),now=new Date(),pct=Math.max(0,Math.min(100,(now-start)/(end-start)*100));$('timeBar').style.width=pct+'%';let left=Math.ceil((end-now)/86400000);$('daysLeft').textContent=left>=0?left+' days left in your fixed six-month plan':'Six-month review date has passed — review your next career step.';$('entryCount').textContent=ds.length+' / 180 days recorded';$('entryBar').style.width=Math.min(100,ds.length/180*100)+'%';
+ $('latestDay').innerHTML=ds.length?`<b>${esc(ds[0][0])} — ${esc(ds[0][1].subject)}</b><br>${ds[0][1].hours} study hours · ${ds[0][1].questions} questions<br><span class="muted">${esc(ds[0][1].achievement)}</span>`:'No daily entries yet.';
+ let w=[...db.weeks].sort((a,b)=>b.date.localeCompare(a.date));$('latestWeek').innerHTML=w.length?`<b>Week ending ${esc(w[0].date)}</b><br>${w[0].hours} hours · ${w[0].mocks} tests · ${esc(w[0].accuracy||'—')}% accuracy<br>${esc(w[0].fix)}`:'Complete your Sunday review to track progress.';
+ $('dashRows').innerHTML=ds.length?ds.slice(0,10).map(([d,x])=>`<tr><td>${esc(d)}</td><td>${esc(x.subject)}<br><small>${esc(x.topic)}</small></td><td>${x.hours}</td><td>${x.questions}</td><td>${x.correct}</td><td>${esc(x.status)}</td></tr>`).join(''):'<tr><td colspan="6">No entries yet.</td></tr>';
+ $('mockRows').innerHTML=db.mocks.length?[...db.mocks].reverse().map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.name)}<br><small>${esc(m.subject)}</small></td><td>${m.total}</td><td>${m.correct}</td><td>${m.wrong}</td><td>${esc(m.marks)}</td><td>${m.total?Math.round(m.correct/m.total*100):0}%</td><td>${esc(m.weak)}<br><b>Fix:</b> ${esc(m.fix)}</td></tr>`).join(''):'<tr><td colspan="8">No mock tests recorded.</td></tr>';
+ $('privateRows').innerHTML=db.private.length?[...db.private].reverse().map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.skill)}</td><td>${p.hours}</td><td>${esc(p.company)}</td><td>${esc(p.status)}</td><td>${esc(p.note)}</td></tr>`).join(''):'<tr><td colspan="6">No private career entries.</td></tr>';
+ $('weekRows').innerHTML=db.weeks.length?[...db.weeks].reverse().map(w=>`<div class="taskitem"><div><b>${esc(w.date)}</b> — ${w.hours} h · ${w.questions} questions · ${w.mocks} mocks · ${esc(w.accuracy||'—')}% accuracy<br><small>${esc(w.win)} | Next correction: ${esc(w.fix)}</small></div></div>`).join(''):'<p class="muted">No weekly reviews saved.</p>';
+ renderTasks();renderAlarms();
+}
+$('exportJson').onclick=()=>download('Civil_JE_6_Month_Tracker_Backup.json',JSON.stringify(db,null,2),'application/json');
+$('exportCsv').onclick=()=>{let rows=[['Date','Subject','Topic','Hours','Questions','Correct','Workout minutes','Weight','Target Plan','Achievement Plan','Status','Remarks'],...Object.entries(db.days).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,x])=>[d,x.subject,x.topic,x.hours,x.questions,x.correct,x.workout,x.weight,x.target,x.achievement,x.status,x.remarks])];download('Civil_JE_Daily_Progress.csv',rows.map(r=>r.map(z=>'"'+String(z??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let incoming=JSON.parse(await f.text());if(!incoming||typeof incoming!=='object'||!incoming.days)throw Error('Invalid tracker backup');if(!confirm('Import backup and replace the data currently saved in this browser? Export current data first if you need it.'))return;db=Object.assign(empty(),incoming);save();alert('Backup restored successfully.')}catch(err){alert('Could not import this file: '+err.message)}e.target.value=''};
+$('resetAll').onclick=()=>{if(confirm('This will erase ALL tracker data saved in this browser. Export a backup first. Continue?')){db=empty();save();alert('Tracker data cleared.')}};
+if('Notification'in window)$('notifyStatus').textContent='Current browser notification permission: '+Notification.permission;
+renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline cache setup:', err));
+  });
+}
+</script>
+</body>
+</html>
